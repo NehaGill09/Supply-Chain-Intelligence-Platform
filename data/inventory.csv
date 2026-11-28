@@ -1,0 +1,16 @@
+sku,product,category,warehouse,supplier,on_hand,reorder_point,unit_cost,avg_daily_demand,lead_time_days
+SKU-1001,Wireless Mouse,Accessories,WH-East,Northstar Supply,82,70,18.5,8.2,12
+SKU-1002,Mechanical Keyboard,Accessories,WH-East,Northstar Supply,24,35,49.9,4.6,15
+SKU-1003,USB-C Hub,Accessories,WH-West,BluePeak Trading,18,40,32.0,6.5,18
+SKU-1004,27-inch Monitor,Electronics,WH-West,Vertex Components,46,25,189.0,2.1,21
+SKU-1005,Laptop Stand,Accessories,WH-Central,BluePeak Trading,110,60,26.0,5.2,10
+SKU-1006,Webcam HD,Electronics,WH-East,Vertex Components,9,24,41.5,3.8,20
+SKU-1007,Headset Pro,Audio,WH-Central,Northstar Supply,31,30,72.0,2.9,14
+SKU-1008,SSD 1TB,Storage,WH-West,Vertex Components,16,28,84.0,4.1,25
+SKU-1009,Desk Microphone,Audio,WH-Central,BluePeak Trading,21,18,58.0,1.5,12
+SKU-1010,Ergonomic Chair,Office,WH-East,Atlas Logistics,13,22,215.0,1.0,28
+SKU-1011,Portable SSD,Storage,WH-West,Vertex Components,54,32,96.0,3.3,16
+SKU-1012,Smart Speaker,Electronics,WH-Central,Atlas Logistics,44,38,63.0,2.7,17
+SKU-1013,HDMI Cable 2m,Accessories,WH-East,Northstar Supply,230,100,7.5,12.0,8
+SKU-1014,Power Bank 20k,Electronics,WH-West,BluePeak Trading,28,40,34.0,5.8,14
+SKU-1015,Router AX,Networking,WH-Central,Atlas Logistics,17,24,119.0,1.8,22
