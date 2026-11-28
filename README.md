@@ -61,8 +61,11 @@ docs/         metric definitions and architecture notes
 tests/        API and calculation tests
 ```
 
-## Screenshots
-Dashboard preview is represented by the running UI. See the dashboard locally after launching the app.
+## Dashboard preview
+
+![Illustrative SupplyLens dashboard preview](screenshots/dashboard-preview.svg)
+
+This preview is a designed mockup of the interface. The actual interactive dashboard is served by FastAPI when you run the project.
 
 ## Roadmap
 - [ ] PostgreSQL repository layer and migration workflow
