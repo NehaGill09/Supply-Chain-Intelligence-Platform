@@ -1,0 +1,76 @@
+# Supply Chain Intelligence Platform
+
+A full-stack portfolio project for inventory visibility, demand forecasting, supplier risk scoring, and replenishment recommendations.
+
+> Portfolio prototype using synthetic data only. Not connected to real ERP/WMS systems.
+
+## Stack
+- **API:** Python 3.12, FastAPI, Pydantic
+- **Analytics:** pandas, NumPy (forecasting baseline)
+- **Database:** PostgreSQL schema included; SQLite-friendly demo mode
+- **Frontend:** Vanilla HTML/CSS/JS dashboard (lightweight, no build step)
+- **DevOps:** Docker Compose, GitHub Actions
+
+## Features
+- KPI overview: inventory value, SKU count, low-stock items, estimated stockout risk
+- Product and inventory API endpoints
+- Reorder suggestions based on average daily demand, lead time, safety stock, and current inventory
+- Supplier risk score from on-time delivery, defect rate, and lead-time variability
+- Demand forecast baseline using a moving average
+- Filterable inventory dashboard and risk table
+- API health endpoint and automated tests
+
+## Quick start (local)
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate | macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn backend.app:app --reload
+```
+Open http://127.0.0.1:8000 for the dashboard and http://127.0.0.1:8000/docs for API docs.
+
+## Docker
+```bash
+docker compose up --build
+```
+
+## API
+| Endpoint | Description |
+|---|---|
+| `GET /api/health` | Health status |
+| `GET /api/kpis` | Summary KPIs |
+| `GET /api/inventory` | Inventory rows; supports `?q=` search |
+| `GET /api/reorder` | Prioritized replenishment recommendations |
+| `GET /api/suppliers` | Supplier scorecards |
+| `GET /api/forecast/{sku}` | 14-day baseline forecast |
+
+## Method notes
+- Demo inventory and transaction records are synthetic.
+- Stockout risk is a heuristic ranking, not a calibrated probability.
+- Forecasting uses a moving-average baseline for transparency; it is not a production forecasting model.
+- Supplier score is a weighted heuristic. See `docs/metrics.md`.
+- PostgreSQL DDL is provided in `database/schema.sql`; this initial app uses bundled CSV data for a frictionless demo.
+
+## Project map
+```
+backend/       FastAPI routes and business logic
+data/          synthetic inventory and supplier CSVs
+database/      PostgreSQL schema
+frontend/      dashboard static assets
+docs/         metric definitions and architecture notes
+tests/        API and calculation tests
+```
+
+## Screenshots
+Dashboard preview is represented by the running UI. See the dashboard locally after launching the app.
+
+## Roadmap
+- [ ] PostgreSQL repository layer and migration workflow
+- [ ] Kafka inventory events and consumer
+- [ ] dbt analytics models
+- [ ] Forecast evaluation (MAE/MAPE) with seasonal baseline
+- [ ] Role-based access control
+- [ ] Deploy demo to a cloud host
+
+## License
+MIT
