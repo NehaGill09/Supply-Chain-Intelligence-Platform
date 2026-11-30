@@ -16,7 +16,18 @@ def dashboard():
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "service": "supply-chain-intelligence", "version": "0.1.0"}
+    db_status = "not_configured"
+    database_url = os.getenv("DATABASE_URL")
+    if database_url and psycopg:
+        try:
+            with psycopg.connect(database_url, connect_timeout=2) as conn:
+                with conn.cursor() as cur:
+                    cur.execute("SELECT 1")
+                    cur.fetchone()
+            db_status = "connected"
+        except Exception:
+            db_status = "unavailable"
+    return {"status": "ok", "service": "supply-chain-intelligence", "version": "0.2.0", "database": db_status}
 
 @app.get("/api/kpis")
 def get_kpis():
