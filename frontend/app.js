@@ -11,7 +11,7 @@ async function renderInventory(q=""){
 }
 async function render(){
  try{
-  const [k,rec,sup,fc]=await Promise.all([get("/api/kpis"),get("/api/reorder"),get("/api/suppliers"),get("/api/forecast/SKU-1001?days=14")]);
+  const [k,rec,sup,fc]=await Promise.all([get("/api/kpis"),get("/api/reorder"),get("/api/suppliers"),get("/api/forecast/"+encodeURIComponent(document.querySelector("#forecast-sku").value)+"?days=14")]);
   document.querySelector("#value").textContent=money(k.inventory_value);
   document.querySelector("#skus").textContent=k.sku_count;
   document.querySelector("#low").textContent=k.low_stock;
@@ -25,4 +25,5 @@ async function render(){
 }
 document.querySelector("#search").addEventListener("input",e=>renderInventory(e.target.value).catch(console.error));
 document.querySelector("#refresh").addEventListener("click",render);
+document.querySelector("#forecast-sku").addEventListener("change",render);
 render();
