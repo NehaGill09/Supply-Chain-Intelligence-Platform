@@ -77,3 +77,15 @@ This preview is a designed mockup of the interface. The actual interactive dashb
 
 ## License
 MIT
+
+
+## Version 2 infrastructure update
+Compose now provisions **PostgreSQL 16** and a **Kafka broker** alongside the API. The API health endpoint performs a PostgreSQL connectivity check when `DATABASE_URL` is configured and the driver is installed. The inventory API still reads synthetic CSV data; PostgreSQL is not yet the source of application inventory data, and Kafka is provisioned but no event producer/consumer is wired yet.
+
+- Compose PostgreSQL host port: 5433
+- Compose Kafka external port: 9094 (container internal listener 9092)
+- Forecast chart: choose between the two sample SKUs to change the forecast series
+- Architecture preview: [V2 architecture](screenshots/v2-architecture.svg)
+- Details: [PostgreSQL setup](docs/postgres-setup.md), [deployment notes](docs/deployment.md), [V2 roadmap](docs/roadmap-v2.md)
+
+**Status transparency:** Infrastructure services are configured but not runtime-tested in this environment. No cloud deployment has been performed.
