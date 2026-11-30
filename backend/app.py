@@ -3,7 +3,10 @@ from fastapi import FastAPI, Query
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 import os
-try:\n    import psycopg\nexcept ImportError:\n    psycopg = None
+try:
+    import psycopg
+except ImportError:
+    psycopg = None
 from .services import load_inventory, load_suppliers, kpis, reorder_recommendations, forecast_sku
 
 ROOT = Path(__file__).resolve().parents[1]
